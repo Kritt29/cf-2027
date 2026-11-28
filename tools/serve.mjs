@@ -8,6 +8,14 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const port = +process.argv[2] || 5174;
 const registration = process.argv.includes('--registration');
+const envFile = join(root, '.env');
+if (registration && existsSync(envFile)) process.loadEnvFile(envFile);
+const cloudEndpoint = registration ? process.env.REGISTRATION_API_URL?.trim() : '';
+const emulatorEndpoint = 'http://127.0.0.1:5501/demo-cyberfest-2027/asia-south1/registration';
+const renderEndpoint = /^https:\/\/[a-z0-9-]+\.onrender\.com\/api\/registration$/;
+if (cloudEndpoint && !renderEndpoint.test(cloudEndpoint)) {
+  throw new Error('REGISTRATION_API_URL must be the HTTPS onrender.com registration endpoint.');
+}
 const cfg = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webp": "image/webp", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".json": "application/json" };
 const match = (src) => new RegExp("^" + src.replace(/\(\.\*\)/g, "(.*)") + "$");
@@ -35,9 +43,16 @@ async function forwardRegistration(req, res) {
     for (const name of ['content-type', 'x-registration-key']) {
       if (req.headers[name]) headers[name] = req.headers[name];
     }
-    const upstream = await fetch('http://127.0.0.1:5501/demo-cyberfest-2027/asia-south1/registration?operation=' + operation, {
-      method: req.method, headers, body: size ? Buffer.concat(chunks) : undefined, signal: AbortSignal.timeout(12_000),
+    if (cloudEndpoint) headers['x-registration-test-mode'] = 'required';
+    const endpoint = new URL(cloudEndpoint || emulatorEndpoint);
+    endpoint.searchParams.set('operation', operation);
+    const upstream = await fetch(endpoint, {
+      method: req.method, headers, body: size ? Buffer.concat(chunks) : undefined,
+      redirect: 'error', signal: AbortSignal.timeout(10_000),
     });
+    if (!/^application\/json\b/i.test(upstream.headers.get('content-type') || '')) {
+      return fail(502, 'Registration returned an unexpected response.');
+    }
     res.statusCode = upstream.status;
     res.end(await upstream.text());
   } catch {

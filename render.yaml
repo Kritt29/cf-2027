@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cyberfest-2027-registration
+    runtime: node
+    region: singapore
+    plan: free
+    autoDeployTrigger: off
+    buildCommand: npm --prefix functions ci && node tools/build.mjs
+    startCommand: node functions/server.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/secrets/firestore-service-account.json
+      - key: REGISTRATION_TEST_MODE
+        value: "true"

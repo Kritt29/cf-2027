@@ -34,11 +34,36 @@ Open [the full local preview](http://127.0.0.1:4194/) or go directly to [registr
 
 On Windows, if PowerShell blocks the npm scripts, use `npm.cmd` and `npx.cmd` in the commands above. If registration reports a connection error, check that the emulator is still running and that you opened port **4194**.
 
+### Use the shared Firebase staging backend
+
+Once the free Render service is live, copy `.env.example` to `.env` in the repository root and set `REGISTRATION_API_URL` to its HTTPS URL ending in `/api/registration`. Run `node tools/serve.mjs 4194 --registration` and open [registration](http://127.0.0.1:4194/registration/). Teammates only need the staging URL. An empty value uses the emulator.
+
+### Set up the free cloud preview
+
+1. Use a dedicated Firebase project on Spark with a Cloud Firestore database. Keep direct database access denied by the project's rules. In a new staging project, use the deny-all rules in `firestore.rules`.
+2. Create a dedicated Google Cloud service account for the web service with the **Cloud Datastore User** role on that staging project. The service account file belongs in Render's Secret Files under `firestore-service-account.json`.
+3. In Render, connect the repository and create the **Free** web service using `render.yaml`. Set `FIREBASE_PROJECT_ID` to the staging project ID. Keep the Render account without a payment method and Firebase on Spark. The Render service serves the website and registration API together.
+4. In the staging Firestore console, set Boolean `enabled` to `true` on `publicConfig/payment`. The service defaults to test mode and supplies the test QR. Use synthetic data for verification.
+
+The Free Render service can take about a minute to wake after idle. Open its site first and retry the registration request if the service is waking up. Registrations are stored in Firestore across host restarts. Render and Firestore can stop serving requests if their free quotas are reached.
+
+### Export registration data
+
+An organiser with Firestore read access and Google Application Default Credentials can run:
+
+```sh
+node functions/export-registrations.mjs <firebase-project-id> <path-outside-site>/registrations.csv
+```
+
+The CSV contains one row per member. Team and payment fields repeat, so use the registration reference to count each team and its fee once. Import the phone and UTR columns as text to preserve leading zeros. Keep the file within the organiser team.
+
+For the local emulator, set `FIRESTORE_EMULATOR_HOST` to `127.0.0.1:8180` and pass `demo-cyberfest-2027` as the project ID. Use `$env:FIRESTORE_EMULATOR_HOST = '127.0.0.1:8180'` in PowerShell or `export FIRESTORE_EMULATOR_HOST=127.0.0.1:8180` in Bash.
+
 ### Payment setup for launch
 
 - Select the event's Firebase project before publishing. Review the function and apply the private collection rules for `registrations` and `paymentReferences` alongside the project's existing rules. This repo's deny-all rules are for the dedicated emulator.
-- Route the site's same-origin `/api/registration` to the deployed registration HTTPS function and preserve the query string. Keep registration disabled until the route, production abuse protection, and payment reconciliation have been verified.
-- In Firestore, set `publicConfig/payment` with `enabled` (Boolean), `payeeName` (String) and `qrImageUrl` (String). Use a public Firebase Storage image URL with a new filename each time the QR changes. The form reads these settings at runtime, and the team can refresh them on the payment step.
+- The Render web service exposes `/api/registration` on the same origin as the site. Keep real registration disabled until the production route, abuse protection, and payment reconciliation have been verified.
+- In production Firestore, set `publicConfig/payment` with `enabled` (Boolean), `payeeName` (String) and `qrImageUrl` (String). A QR placed in the site's `assets/` can use a path such as `/assets/payment-qr.png`. Use a new filename each time the QR changes. The form reads these settings at runtime, and the team can refresh them on the payment step.
 - The server saves one reference per team payment and leaves it pending verification. Organisers must reconcile the reference and amount against the receiving payment account before confirming the team. Restrict access to those records to designated organisers.
 
 ## Make changes
