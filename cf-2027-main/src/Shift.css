@@ -1,0 +1,72 @@
+/* SHIFT · a short cover for long in-page jumps (nav, rail, menu, "Enter the arena"). The page used to smooth-scroll
+   through thousands of pixels; now the destination's own language covers the screen, the page jumps underneath, and
+   the cover leaves. Three covers:
+     cut    (CTF)       two bands meet along the alignment guide from opposite sides; the word is out of register
+                        until they land, then it fills; they carry on past each other to leave.
+     stack  (Hackathon) four courses of modules drop and stack from the ground up, the blue keystone last; the word is
+                        built on the second course; the stack drops away.
+     wipe   (others)    one panel rises with the section's number and name, and keeps rising to leave.
+   Reduced motion never mounts this (Main jumps directly). */
+.cfs{--u:1vh;position:fixed;inset:0;z-index:14;overflow:hidden;pointer-events:none;contain:strict;font-family:'Space Grotesk','Helvetica Neue',Arial,sans-serif;color:#F0F0EB}
+.cfs-mono{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:12px;line-height:1;letter-spacing:.06em;color:#999895;white-space:nowrap}
+
+@supports (height:1dvh){.cfs{--u:1dvh}}
+
+/* cut */
+.cfs-band{position:absolute;left:0;right:0;background:#101113;overflow:hidden;will-change:transform}
+.cfs-bt{top:0;height:calc(42*var(--u));box-sizing:border-box;border-bottom:2px solid var(--cfs-blue,#86BECE)}
+.cfs-bb{top:calc(42*var(--u));bottom:0}
+.cfs-in .cfs-bt{animation:cfsL .26s cubic-bezier(.7,0,.2,1) both}
+.cfs-in .cfs-bb{animation:cfsR .26s cubic-bezier(.7,0,.2,1) .04s both}
+.cfs-out .cfs-bt{animation:cfsLo .32s cubic-bezier(.6,0,.1,1) both}
+.cfs-out .cfs-bb{animation:cfsRo .32s cubic-bezier(.6,0,.1,1) .03s both}
+@keyframes cfsL{from{transform:translateX(-101%)}to{transform:none}}
+@keyframes cfsR{from{transform:translateX(101%)}to{transform:none}}
+@keyframes cfsLo{from{transform:none}to{transform:translateX(101%)}}
+@keyframes cfsRo{from{transform:none}to{transform:translateX(-101%)}}
+.cfs-word{position:absolute;left:50%;transform:translateX(-50%);font-size:min(40vh,42vw);line-height:.8;font-weight:700;letter-spacing:0;white-space:nowrap;color:transparent;-webkit-text-stroke:max(1px,.006em) rgba(240,240,235,.85)}
+.cfs-bt .cfs-word{top:calc(42*var(--u) - .4em)}
+.cfs-bb .cfs-word{top:-.4em}
+.cfs-in .cfs-word{animation:cfsFill .09s linear .27s both}
+.cfs-out .cfs-word{color:#F0F0EB}
+@keyframes cfsFill{from{color:transparent}to{color:#F0F0EB}}
+@keyframes cfsG{from{transform:scaleX(0)}to{transform:none}}
+.cfs-cut .cfs-mono{position:absolute;left:max(20px,6.5vw);top:calc(42*var(--u) - 30px)}
+.cfs-in.cfs-cut .cfs-mono{animation:cfsFade .2s linear .2s both}
+.cfs-out.cfs-cut .cfs-mono{animation:cfsFadeO .12s linear both}
+@keyframes cfsFade{from{opacity:0}to{opacity:1}}
+@keyframes cfsFadeO{from{opacity:1}to{opacity:0}}
+
+/* stack */
+.cfs-course{position:absolute;left:0;right:0;height:calc(25.2*var(--u));display:flex;transform-origin:50% 100%;will-change:transform}
+.cfs-mod{box-sizing:border-box;height:100%;background:linear-gradient(rgba(240,240,235,var(--t,0)),rgba(240,240,235,var(--t,0))) #101113;border:1px solid rgba(240,240,235,.16);border-width:1px 1px 0 0}
+.cfs-key{background:var(--cfs-blue,#86BECE);border-color:var(--cfs-blue,#86BECE)}
+.cfs-in .cfs-course{animation:cfsDrop .22s cubic-bezier(.5,0,.85,.55) both}
+.cfs-out .cfs-course{animation:cfsFall .28s cubic-bezier(.55,0,.8,.3) both}
+@keyframes cfsDrop{0%{transform:translateY(-105vh)}78%{transform:translateY(0) scaleY(.94)}100%{transform:none}}
+@keyframes cfsFall{from{transform:none}to{transform:translateY(105vh)}}
+.cfs-built{position:absolute;left:0;right:0;bottom:calc(25*var(--u));display:flex;justify-content:center;overflow:hidden;padding:0 0 .02em}
+.cfs-built span{display:block;font-size:calc(min(86vw,1100px) / 5.52);line-height:.8;font-weight:700;white-space:nowrap}
+.cfs-in .cfs-built span{animation:cfsRise .22s cubic-bezier(.16,1,.3,1) .16s both}
+.cfs-out .cfs-built{animation:cfsFall .28s cubic-bezier(.55,0,.8,.3) .04s both}
+@keyframes cfsRise{from{transform:translateY(105%)}to{transform:none}}
+.cfs-base{position:absolute;left:0;right:0;bottom:calc(25*var(--u));height:max(3px,.4vh);background:var(--cfs-blue,#86BECE)}
+.cfs-in .cfs-base{animation:cfsDrop .22s cubic-bezier(.5,0,.85,.55) .04s both}
+.cfs-out .cfs-base{animation:cfsFall .28s cubic-bezier(.55,0,.8,.3) .04s both}
+.cfs-stack .cfs-mono{position:absolute;right:max(20px,6.5vw);bottom:calc(25*var(--u) - 28px)}
+.cfs-in.cfs-stack .cfs-mono{animation:cfsFade .16s linear .2s both}
+.cfs-out.cfs-stack .cfs-mono{animation:cfsFadeO .1s linear both}
+
+/* wipe */
+.cfs-panel{position:absolute;inset:0;background:#101113;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:0 max(20px,6.5vw);will-change:clip-path}
+.cfs-in .cfs-panel{animation:cfsUp .26s cubic-bezier(.7,0,.2,1) both}
+.cfs-out .cfs-panel{animation:cfsUpO .32s cubic-bezier(.6,0,.1,1) both}
+@keyframes cfsUp{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes cfsUpO{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+.cfs-name{display:block;overflow:hidden;padding-bottom:.1em;font-size:clamp(56px,13vw,200px);line-height:.92;font-weight:600;letter-spacing:-.05em}
+.cfs-name span{display:block}
+.cfs-in .cfs-name span{animation:cfsRise .26s cubic-bezier(.16,1,.3,1) .1s both}
+.cfs-out .cfs-name span{animation:cfsLift .3s cubic-bezier(.6,0,.1,1) both}
+@keyframes cfsLift{from{transform:none}to{transform:translateY(-40%)}}
+.cfs-edge{position:absolute;left:0;right:0;top:0;height:1px;background:#28292B}
+.cfs-wipe .cfs-mono{font-size:13px}

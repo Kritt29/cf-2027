@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060709">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Register a CTF or Hackathon team for CyberFest 2027 at CBIT, Hyderabad. ₹500 per member, one payment per team.">
+  <title>Registration · CyberFest 2027</title>
+  <link rel="icon" type="image/webp" href="/assets/emblem-480.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="/registration/registration.css">
+  <script type="module" src="/registration/registration.js"></script>
+</head>
+<body>
+  <a class="skip" href="#step-content">Skip to registration</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="CyberFest 2027 home"><img src="/assets/emblem-480.webp" width="40" height="22" alt="">CyberFest <span>2027</span></a>
+    <a class="ghost" href="/#register">Back to site</a>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="page-title" data-enter>
+      <div>
+        <p class="label">29–30 January 2027 · CBIT, Hyderabad</p>
+        <h1 id="page-title">Register your team<span>.</span></h1>
+      </div>
+      <dl class="facts">
+        <div><dt>Fee</dt><dd>₹500 per member</dd></div>
+        <div><dt>Payment</dt><dd>One payment per team</dd></div>
+        <div><dt>Slots</dt><dd>Limited</dd></div>
+        <div><dt>Help</dt><dd><a href="/#contact">Contact the organisers</a></dd></div>
+      </dl>
+    </section>
+    <section class="desk" aria-label="Registration form">
+      <ol class="steps" aria-label="Registration progress">
+        <li aria-current="step"><span>01</span>Track</li><li><span>02</span>Team</li><li><span>03</span>Members</li><li><span>04</span>Review</li><li><span>05</span>Payment</li>
+      </ol>
+      <div class="progress" aria-hidden="true"><i></i></div>
+      <form id="registration-form" novalidate>
+        <div id="step-content" tabindex="-1"></div>
+        <p id="notice" role="alert" hidden></p>
+        <div id="actions" class="actions"></div>
+      </form>
+      <noscript><p class="noscript">Registration requires JavaScript. <a href="/#contact">Contact the organisers for help.</a></p></noscript>
+    </section>
+  </main>
+</body>
+</html>

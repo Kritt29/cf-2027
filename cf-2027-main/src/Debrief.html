@@ -1,0 +1,34 @@
+<div class="cfd" id="record">
+<div class="cfd-top">
+<div class="cfd-toprow"><span class="cfd-mono cfd-ring">Participants · to be announced</span><span class="cfd-mono">{{fillNote}}</span></div>
+<div class="cfd-line">
+<h3 class="cfd-you" aria-label="{{youLabel}}" style="--n: {{youLen}}; --fill: {{fill}}"><span class="cfd-you-o" aria-hidden="true">{{you}}</span><span class="cfd-you-f" aria-hidden="true"><span>{{you}}</span></span></h3>
+<p class="cfd-cap">{{intro}}</p>
+</div>
+</div>
+<div class="cfd-body {{bodyCls}}">
+<sc-if value="{{any}}">
+<div class="cfd-head">
+<h4 class="cfd-h">What's on record so far</h4>
+<p class="cfd-p">Kept on this device only. Practice, not a registration.</p>
+</div>
+</sc-if>
+<div class="cfd-main">
+<sc-if value="{{none}}">
+<div class="cfd-start"><button type="button" class="cfd-link" onClick="{{openBoard}}">Find a practice flag<i aria-hidden="true"> ↗</i></button></div>
+</sc-if>
+<sc-if value="{{any}}">
+<dl class="cfd-list">
+<sc-for list="{{rows}}" as="r">
+<div class="cfd-row {{r.cls}}" style="--d: {{r.d}}"><span class="cfd-dot" aria-hidden="true"></span><dt>{{r.k}}</dt><dd><span class="cfd-v {{r.snap}}">{{r.v}}<span class="cf-sr"> ({{r.status}})</span></span><sc-if value="{{r.act}}"><button type="button" class="cfd-link" onClick="{{r.go}}">{{r.act}}<i aria-hidden="true">{{r.arrow}}</i></button></sc-if></dd></div>
+</sc-for>
+</dl>
+</sc-if>
+<div class="cfd-actions">
+<button type="button" class="cfd-solid" onClick="{{rally}}">Rally your team<span aria-hidden="true">↗</span></button>
+<a class="cfd-ghost" href="#badge" onClick="{{toBadge}}">Make your badge<span aria-hidden="true">↓</span></a>
+<p class="cfd-note" role="status" aria-live="polite">{{note}}</p>
+</div>
+</div>
+</div>
+</div>

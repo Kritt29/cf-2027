@@ -1,0 +1,219 @@
+<div ref="{{setRoot}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}" style="position: relative; width: 100%; height: {{rootH}}; overflow-x: {{rootOx}}; overflow-y: {{rootOy}}; background: #060709; color: #F0F0EB; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased">
+
+<a href="#about" class="cf-skip" onClick="{{skipIntro}}" style="position: {{fx}}">Skip to content</a>
+
+<header style="position: {{fx}}; left: 0; right: 0; top: 0; z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: {{L.navPad}}; background: {{head.bg}}; border-bottom: 1px solid {{head.line}}; transition: background .45s cubic-bezier(.33,1,.68,1), border-color .45s cubic-bezier(.33,1,.68,1)">
+<a href="#top" onClick="{{goTop}}" aria-label="CyberFest 2027, back to the start" style="display: flex; align-items: center; gap: {{L.brandGap}}px; min-height: 44px; color: #F0F0EB; text-decoration: none; flex-shrink: 0">
+<img src="/assets/emblem-480.webp" alt="" draggable="false" width="96" height="48" style="display: block; width: {{L.brandW}}px; height: auto">
+<span style="font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.brandSize}}px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap">CyberFest <span style="color: {{blue}}">2027</span></span>
+</a>
+<sc-if value="{{wideNav}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Sections" style="display: flex; align-items: center; gap: 2px">
+<sc-for list="{{headItems}}" as="n" hint-placeholder-count="9">
+<a href="{{n.href}}" onClick="{{n.go}}" onMouseEnter="{{n.enter}}" onMouseLeave="{{nhOff}}" aria-current="{{n.current}}" style="position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 {{navPadX}}px; font-size: 15px; font-weight: 500; color: {{n.color}}; text-decoration: none; transition: color .35s cubic-bezier(.33,1,.68,1)">{{n.label}}<span aria-hidden="true" style="position: absolute; left: 11px; right: 11px; bottom: 8px; height: 2px; background: {{blue}}; transform-origin: left; transform: scaleX({{n.line}}); transition: transform .45s cubic-bezier(.22,1,.36,1)"></span></a>
+</sc-for>
+<button type="button" class="cf-hunt-btn cf-term-btn" data-cfh-counter="1" onClick="{{huntOpen}}" aria-label="{{huntAria}}" title="Practice flags" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-left: 6px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: {{huntColor}}; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; white-space: nowrap; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex: none"><path d="M3.5 14.5V1.5M3.5 2.5h9l-2.4 3 2.4 3h-9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>{{huntLabel}}</button>
+<button type="button" class="cf-term-btn" onClick="{{openTerm}}" aria-label="Terminal" title="Open the conclave terminal (press `)" style="display: inline-flex; align-items: center; min-height: 44px; margin-left: 6px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #999895; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 14px; cursor: pointer">&gt;_</button>
+<a href="#register" onClick="{{goRegister}}" onMouseEnter="{{nhRegister}}" onMouseLeave="{{nhOff}}" style="display: inline-flex; align-items: center; min-height: 44px; margin-left: 12px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(240,240,235,0.32); background: {{reg.bg}}; color: {{reg.color}}; font-size: 15px; font-weight: 600; text-decoration: none; transition: background .35s cubic-bezier(.33,1,.68,1), color .35s cubic-bezier(.33,1,.68,1)">Register</a>
+</nav>
+</sc-if>
+<sc-if value="{{headReg}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 6px">
+<sc-if value="{{huntHead}}"><button type="button" data-cfh-counter="1" onClick="{{huntOpen}}" aria-label="{{huntAria}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; color: {{huntColor}}; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; white-space: nowrap; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex: none"><path d="M3.5 14.5V1.5M3.5 2.5h9l-2.4 3 2.4 3h-9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>{{huntShort}}</button></sc-if>
+<a href="#register" class="cf-ghost" onClick="{{goRegister}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(240,240,235,0.32); color: #F0F0EB; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap">Register</a>
+</div>
+</sc-if>
+</header>
+
+<sc-if value="{{showDock}}" hint-placeholder-val="{{ false }}">
+<div ref="{{setDock}}" style="--pp: {{ppI}}; position: {{fx}}; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 7; display: flex; align-items: center; gap: 8px; max-width: 520px; margin: 0 auto; min-height: 52px; box-sizing: border-box; padding: 4px 4px 4px 18px; border-radius: 999px; background: rgba(16,17,19,0.97); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid #28292B; overflow: hidden; transform: translateY({{dockY}}); visibility: {{dockVis}}; transition: transform .55s cubic-bezier(.22,1,.36,1), visibility 0s linear {{dockVisDelay}}">
+<button type="button" onClick="{{next}}" aria-label="{{dock.aria}}" style="flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: none; color: #F0F0EB; text-align: left; cursor: pointer; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: {{accent}}; white-space: nowrap">{{dock.n}}</span>
+<span style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{dock.label}}</span>
+<span aria-hidden="true" style="margin-left: auto; padding-right: 4px; color: #999895">↓</span>
+</button>
+<button type="button" class="cf-solid" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-haspopup="dialog" style="flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: #F0F0EB; color: #060709; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Sections</button>
+<span aria-hidden="true" style="position: absolute; left: 18px; right: 18px; bottom: 0; height: 2px; background: rgba(240,240,235,0.08)"><span style="display: block; height: 2px; width: 100%; background: {{blue}}; transform-origin: left; transform: scaleX(var(--pp))"></span></span>
+</div>
+</sc-if>
+
+<sc-if value="{{wideNav}}" hint-placeholder-val="{{ true }}">
+<nav ref="{{setRail}}" aria-label="Page navigation. Use the arrow keys to move between items." onKeyDown="{{railKey}}" style="--m: {{mI}}; --pp: {{ppI}}; position: {{fx}}; right: 12px; top: 50%; z-index: 7; transform: translateY(-50%); padding: 10px 12px 12px 14px; border-radius: 16px; background: {{railBg}}; transition: background-color .45s cubic-bezier(.33,1,.68,1); display: grid; justify-items: end; align-items: center">
+<div style="grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-end; visibility: {{railIntroVis}}">
+<sc-for list="{{rail}}" as="r" hint-placeholder-count="5">
+<button type="button" onClick="{{r.go}}" tabIndex="{{r.tab}}" aria-label="{{r.aria}}" aria-current="{{r.current}}" style="display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: {{r.color}}; opacity: calc(1 - clamp(0, (var(--m) - {{r.d}}) * 1.818, 1)); transform: translateX(calc(clamp(0, (var(--m) - {{r.d}}) * 1.818, 1) * 18px)); transition: color .45s cubic-bezier(.33,1,.68,1)">
+<span style="font-size: 13px; font-weight: 500; opacity: {{r.lo}}; transition: opacity .45s cubic-bezier(.33,1,.68,1)">{{r.label}}</span>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">{{r.n}}</span>
+<span style="display: block; width: 32px; height: 1px; background: currentColor; transform-origin: right; transform: scaleX({{r.w}}); transition: transform .6s cubic-bezier(.22,1,.36,1)"></span>
+</button>
+</sc-for>
+<button type="button" onClick="{{next}}" tabIndex="{{cue.tab}}" aria-label="Next scene" style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-top: 18px; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: #999895; font-size: 13px; font-weight: 500; opacity: calc(1 - clamp(0, var(--m) * 2, 1))">
+<span>{{cue.label}}</span>
+<span style="position: relative; display: block; width: 1px; height: 56px; background: rgba(240,240,235,0.14); overflow: hidden"><span ref="{{setCue}}" style="position: absolute; left: 0; top: 0; width: 1px; height: 18px; background: {{blue}}; transform: translateY(0px)"></span></span>
+</button>
+</div>
+<div style="position: relative; grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-end; visibility: {{railSecVis}}">
+<span aria-hidden="true" style="position: absolute; right: -12px; top: 8px; height: {{railTrack}}px; width: 1px; background: rgba(240,240,235,0.1); overflow: hidden; opacity: clamp(0, (var(--m) - 0.35) * 2, 1)"><span style="display: block; width: 1px; height: 100%; background: {{blue}}; transform-origin: top; transform: scaleY(var(--pp))"></span></span>
+<sc-for list="{{srail}}" as="r" hint-placeholder-count="11">
+<button type="button" onClick="{{r.go}}" onMouseEnter="{{r.enter}}" onMouseLeave="{{rhOff}}" onFocus="{{r.enter}}" onBlur="{{rhOff}}" tabIndex="{{r.tab}}" title="{{r.label}}" aria-label="{{r.aria}}" aria-current="{{r.current}}" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 40px; min-width: 56px; padding: 0; border: 0; background: none; cursor: pointer; color: {{r.color}}; opacity: clamp(0, (var(--m) - {{r.d}}) * 2.222, 1); transform: translateX(calc(clamp(0, 1 - (var(--m) - {{r.d}}) * 2.222, 1) * 18px)); transition: color .4s cubic-bezier(.33,1,.68,1)">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">{{r.n}}</span>
+<span style="display: block; width: 28px; height: 1px; background: currentColor; transform-origin: right; transform: scaleX({{r.w}}); transition: transform .6s cubic-bezier(.22,1,.36,1)"></span>
+</button>
+</sc-for>
+<span aria-hidden="true" style="margin-top: 14px; margin-right: 2px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: {{accent}}; white-space: nowrap; opacity: clamp(0, (var(--m) - 0.6) * 2.5, 1)">{{railLabel}}</span>
+</div>
+</nav>
+</sc-if>
+
+<div ref="{{setScroller}}" onScroll="{{onScroll}}" tabIndex="-1" style="position: {{scPos}}; inset: {{scInset}}; overflow-x: {{scOx}}; overflow-y: {{scrollY}}; outline: none">
+
+<section id="top" aria-label="CyberFest 2027 introduction" style="position: relative; height: {{introH}}px">
+<div ref="{{setStage}}" data-cursor="Scroll" style="position: sticky; top: 0; height: {{stageH}}px; overflow: hidden; contain: layout paint; background: radial-gradient(115% 85% at 50% 40%, #111214 0%, rgba(17,18,20,0.5) 34%, rgba(6,7,9,0) 66%); --p: {{pI}}; --hl: {{hlI}}; --hr: {{hrI}}; --ex: 0; --ax: {{axI}}px; --ay: {{ayI}}px; --lift: {{L.lift}}px">
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1100px; height: 1100px; z-index: 0; pointer-events: none; background: radial-gradient(closest-side, rgba(240,240,235,0.045), rgba(6,7,9,0)); transform: translate3d(calc(var(--ax) - 550px), calc(var(--ay) - 550px), 0); will-change: transform"></div>
+
+<canvas ref="{{setCanvas}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none"></canvas>
+
+<div ref="{{setHF}}" role="status" aria-live="polite" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; z-index: 1; margin: 0; text-align: center; pointer-events: none; opacity: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 16px; letter-spacing: 0.02em; color: #86BECE; transition: opacity .3s linear"></div>
+
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none">
+<img ref="{{pr.L1}}" src="/assets/f-L1.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.L1.w}}px; height: {{P.L1.h}}px; transform: {{P.L1.tf}}; opacity: {{P.L1.o}}; will-change: transform, opacity">
+<img ref="{{pr.L2}}" src="/assets/f-L2.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.L2.w}}px; height: {{P.L2.h}}px; transform: {{P.L2.tf}}; opacity: {{P.L2.o}}; will-change: transform, opacity">
+<img ref="{{pr.L3}}" src="/assets/f-L3.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.L3.w}}px; height: {{P.L3.h}}px; transform: {{P.L3.tf}}; opacity: {{P.L3.o}}; will-change: transform, opacity">
+<img ref="{{pr.L4}}" src="/assets/f-L4.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.L4.w}}px; height: {{P.L4.h}}px; transform: {{P.L4.tf}}; opacity: {{P.L4.o}}; will-change: transform, opacity">
+<img ref="{{pr.L5}}" src="/assets/f-L5.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.L5.w}}px; height: {{P.L5.h}}px; transform: {{P.L5.tf}}; opacity: {{P.L5.o}}; will-change: transform, opacity">
+<img ref="{{pr.L6}}" src="/assets/f-L6.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.L6.w}}px; height: {{P.L6.h}}px; transform: {{P.L6.tf}}; opacity: {{P.L6.o}}; will-change: transform, opacity">
+<img ref="{{pr.R1}}" src="/assets/f-R1.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.R1.w}}px; height: {{P.R1.h}}px; transform: {{P.R1.tf}}; opacity: {{P.R1.o}}; will-change: transform, opacity">
+<img ref="{{pr.R2}}" src="/assets/f-R2.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.R2.w}}px; height: {{P.R2.h}}px; transform: {{P.R2.tf}}; opacity: {{P.R2.o}}; will-change: transform, opacity">
+<img ref="{{pr.R3}}" src="/assets/f-R3.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.R3.w}}px; height: {{P.R3.h}}px; transform: {{P.R3.tf}}; opacity: {{P.R3.o}}; will-change: transform, opacity">
+<img ref="{{pr.R4}}" src="/assets/f-R4.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.R4.w}}px; height: {{P.R4.h}}px; transform: {{P.R4.tf}}; opacity: {{P.R4.o}}; will-change: transform, opacity">
+<img ref="{{pr.R5}}" src="/assets/f-R5.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.R5.w}}px; height: {{P.R5.h}}px; transform: {{P.R5.tf}}; opacity: {{P.R5.o}}; will-change: transform, opacity">
+<img ref="{{pr.R6}}" src="/assets/f-R6.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.R6.w}}px; height: {{P.R6.h}}px; transform: {{P.R6.tf}}; opacity: {{P.R6.o}}; will-change: transform, opacity">
+<img ref="{{pr.CT}}" src="/assets/f-CT.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.CT.w}}px; height: {{P.CT.h}}px; transform: {{P.CT.tf}}; opacity: {{P.CT.o}}; will-change: transform, opacity">
+<img ref="{{pr.CB}}" src="/assets/f-CB.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.CB.w}}px; height: {{P.CB.h}}px; transform: {{P.CB.tf}}; opacity: {{P.CB.o}}; will-change: transform, opacity">
+</div>
+
+<div style="position: absolute; left: {{L.pad}}px; top: {{L.metaTop}}px; z-index: 3; max-width: {{L.metaMax}}px; display: flex; flex-direction: column; gap: 10px; opacity: calc((1 - clamp(0, var(--p) * 10, 1)) * (1 - 0.6 * clamp(0, (var(--rfl, 0) - 0.3) * 2, 1))); transition: opacity .25s linear; transform: translateY(calc(clamp(0, var(--p) * 10, 1) * -28px))">
+<span style="font-size: {{L.meta1}}px; line-height: 1.35; font-weight: 500; color: #F0F0EB">National-level cybersecurity conclave</span>
+<span style="font-size: {{L.meta2}}px; line-height: 1.5; color: #999895; text-wrap: pretty">Hosted at CBIT, Hyderabad. Powered by the Digital Defence Club.</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.02em; color: #F0F0EB"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{blue}}; box-shadow: 0 0 0 4px rgba(134,190,206,0.16)"></span>Registrations open soon</span>
+<div style="position: relative; z-index: 1; align-self: flex-start; display: flex; flex-wrap: nowrap; align-items: center; gap: 2px 12px; white-space: nowrap"><button type="button" class="cf-ghost" onClick="{{skipIntro}}" tabIndex="{{skipTab}}" aria-label="Skip intro and go to the conclave details" style="position: relative; z-index: 1; align-self: flex-start; display: {{skipDisp}}; align-items: center; gap: 10px; margin-top: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(240,240,235,0.3); background: rgba(6,7,9,0.82); color: #F0F0EB; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; pointer-events: {{skipPe}}">Skip intro<span aria-hidden="true" style="color: #999895">↓</span></button><button type="button" onClick="{{huntOpen}}" tabIndex="{{skipTab}}" style="display: {{huntHeroD}}; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #86BECE; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.02em; text-align: left; cursor: pointer; pointer-events: {{skipPe}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex: none"><path d="M3.5 14.5V1.5M3.5 2.5h9l-2.4 3 2.4 3h-9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>{{huntHero}}</button></div>
+</div>
+
+<h1 aria-label="CyberFest 2027" style="position: absolute; left: {{L.wmLeft}}px; bottom: {{L.wmBottom}}px; z-index: 3; margin: 0; display: flex; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.wm}}px; line-height: 0.82; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap">
+<sc-for list="{{letters}}" as="l"><span aria-hidden="true" style="display: inline-block; clip-path: inset(-0.3em -0.2em 0 -0.2em); opacity: calc(1 - clamp(0, (var(--p) - {{l.d}}) * 11, 1)); transform: translateY(calc(clamp(0, (var(--p) - {{l.d}}) * 11, 1) * var(--lift) * -1))"><span class="cf-wm-l" style="animation-name: {{wmAnim}}; animation-delay: {{l.ad}}ms">{{l.ch}}</span></span></sc-for>
+</h1>
+
+<div style="position: absolute; left: {{L.yrLeft}}; right: {{L.yrRight}}; bottom: {{L.yrBottom}}px; z-index: 3; display: flex; flex-direction: {{L.yrDir}}; align-items: {{L.yrAlign}}; gap: 14px; opacity: calc(1 - clamp(0, var(--p) * 10, 1)); transform: translateY(calc(clamp(0, var(--p) * 10, 1) * -20px))">
+<span class="cf-wm-y" style="animation-name: {{wmYr}}; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.yr}}px; line-height: 0.82; font-weight: 600; letter-spacing: -0.04em; color: {{blue}}">2027</span>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #999895; white-space: nowrap">29–30 Jan 2027</span>
+</div>
+
+<div style="position: absolute; left: {{L.pad}}px; bottom: {{L.s2Bottom}}px; z-index: 3; max-width: {{L.s2Max}}px; display: flex; flex-direction: column; gap: 16px; opacity: clamp(0, min((var(--p) - 0.12) * 12.5, (0.38 - var(--p)) * 12.5), 1); transform: translateY(calc(clamp(0, 1 - (var(--p) - 0.12) * 12.5, 1) * 32px - clamp(0, (var(--p) - 0.3) * 12.5, 1) * 32px))">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #999895">02 / Awakening</span>
+<p style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.s2}}px; line-height: 1.08; font-weight: 500; letter-spacing: -0.03em; text-wrap: pretty">A conclave for the people who take systems apart to make them stronger.</p>
+</div>
+
+<div style="position: absolute; left: {{L.s3Left}}px; bottom: {{L.s3Bottom}}px; z-index: 3; max-width: {{L.s3Max}}px; display: flex; flex-direction: column; gap: 16px; opacity: clamp(0, min((var(--p) - 0.38) * 12.5, (0.64 - var(--p)) * 12.5), 1); transform: translateY(calc(clamp(0, 1 - (var(--p) - 0.38) * 12.5, 1) * 32px - clamp(0, (var(--p) - 0.56) * 12.5, 1) * 32px))">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #999895">03 / Flight</span>
+<p style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.s3}}px; line-height: 1.02; font-weight: 600; letter-spacing: -0.035em">Through the noise,<br>toward two arenas.</p>
+</div>
+
+<div aria-hidden="true" style="position: absolute; z-index: 2; left: {{L.divL}}; top: {{L.divT}}; width: {{L.divW}}; height: {{L.divH}}; background: rgba(240,240,235,0.16); pointer-events: none; transform-origin: center; transform: {{L.divAxis}}(clamp(0, min((var(--p) - 0.64) * 12.5, (0.88 - var(--p)) * 12.5), 1)); opacity: clamp(0, min((var(--p) - 0.64) * 12.5, (0.88 - var(--p)) * 12.5), 1)"></div>
+
+<div style="position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: {{L.arenaDir}}; pointer-events: {{s4pe}}; opacity: clamp(0, min((var(--p) - 0.64) * 12.5, (0.88 - var(--p)) * 12.5), 1)">
+<a href="#ctf" onClick="{{goCtf}}" onMouseEnter="{{hoverCtf}}" onMouseLeave="{{hoverOff}}" onFocus="{{hoverCtf}}" onBlur="{{hoverOff}}" tabIndex="{{s4tab}}" aria-label="CTF arena: Capture The Flag. Think. Break. Solve." style="position: relative; flex: 1 1 0; display: block; color: #F0F0EB; text-decoration: none; outline-offset: -6px">
+<div style="position: absolute; left: {{L.pad}}px; top: {{L.ctfTop}}px; display: flex; flex-direction: column; align-items: flex-start; gap: {{L.arGap}}px; opacity: calc(1 - var(--hr) * 0.62); transform: translate(calc(var(--hl) * {{L.arX}}px), calc(clamp(0, 1 - (var(--p) - 0.64) * 12.5, 1) * 32px - clamp(0, (var(--p) - 0.8) * 12.5, 1) * 32px))">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #999895">Arena 01</span>
+<span style="font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.ctf}}px; line-height: 0.8; font-weight: 700; letter-spacing: -0.055em; margin-left: -0.04em">CTF</span>
+<span style="font-size: {{L.arSub}}px; line-height: 1.4; color: #999895">Capture The Flag</span>
+<span style="display: {{L.verbsDisp}}; gap: 0.45em; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.verbs}}px; font-weight: 500; letter-spacing: -0.025em">
+<span>Think.</span>
+<span>Break.</span>
+<span>Solve.</span>
+</span>
+<span style="display: inline-flex; align-items: center; gap: 12px; margin-top: 6px; padding-bottom: 8px; border-bottom: 1px solid {{ctf.line}}; font-size: 15px; font-weight: 500; color: {{ctf.link}}; transition: color .4s cubic-bezier(.33,1,.68,1), border-color .4s cubic-bezier(.33,1,.68,1)">Enter the arena<svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true" style="transform: translateX(calc(var(--hl) * 8px))"><path d="M0 5h16.5M12.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"></path></svg></span>
+</div>
+</a>
+<a href="#hackathon" onClick="{{goHack}}" onMouseEnter="{{hoverHack}}" onMouseLeave="{{hoverOff}}" onFocus="{{hoverHack}}" onBlur="{{hoverOff}}" tabIndex="{{s4tab}}" aria-label="Hackathon arena. Ideate. Build. Impact." style="position: relative; flex: 1 1 0; display: block; color: #F0F0EB; text-decoration: none; outline-offset: -6px">
+<div style="position: absolute; right: {{L.padR}}px; bottom: {{L.hackBottom}}px; display: flex; flex-direction: column; align-items: flex-end; gap: {{L.arGap}}px; text-align: right; opacity: calc(1 - var(--hl) * 0.62); transform: translate(calc(var(--hr) * {{L.arX}}px), calc(clamp(0, 1 - (var(--p) - 0.64) * 12.5, 1) * 32px - clamp(0, (var(--p) - 0.8) * 12.5, 1) * 32px))">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #999895">Arena 02</span>
+<span style="font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.hack}}px; line-height: 0.82; font-weight: 700; letter-spacing: -0.05em">HACKATHON</span>
+<span style="display: {{L.verbsDisp}}; gap: 0.45em; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.verbs}}px; font-weight: 500; letter-spacing: -0.025em">
+<span>Ideate.</span>
+<span>Build.</span>
+<span>Impact.</span>
+</span>
+<span style="display: inline-flex; align-items: center; gap: 12px; margin-top: 6px; padding-bottom: 8px; border-bottom: 1px solid {{hack.line}}; font-size: 15px; font-weight: 500; color: {{hack.link}}; transition: color .4s cubic-bezier(.33,1,.68,1), border-color .4s cubic-bezier(.33,1,.68,1)">Enter the arena<svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true" style="transform: translateX(calc(var(--hr) * 8px))"><path d="M0 5h16.5M12.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"></path></svg></span>
+</div>
+</a>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: {{L.s5Top}}; bottom: {{L.s5Bottom}}; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: {{L.s5Gap}}px; padding: 0 {{L.pad}}px; text-align: center; pointer-events: {{s5pe}}; opacity: calc(clamp(0, (var(--p) - 0.88) * 12.5, 1) * (1 - clamp(0, var(--ex) * 1.5, 1))); transform: translateY(calc(clamp(0, 1 - (var(--p) - 0.88) * 12.5, 1) * 32px - var(--ex) * 56px))">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #999895">05 / Reunion</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.s5h}}px; line-height: 0.98; font-weight: 600; letter-spacing: -0.04em; text-wrap: balance">Two arenas. One conclave.</h2>
+<p style="margin: 0; font-size: {{L.s5p}}px; line-height: 1.5; color: #999895; text-wrap: balance">CyberFest 2027 at CBIT, Hyderabad. 29–30 Jan 2027.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin-top: 6px">
+<a href="#about" class="cf-solid" onClick="{{goAbout}}" onMouseEnter="{{ctaOn}}" onMouseLeave="{{ctaOff}}" tabIndex="{{s5tab}}" style="display: inline-flex; align-items: center; gap: {{cta.gap}}px; min-height: 50px; padding: 0 26px; border-radius: 999px; background: {{cta.bg}}; color: #060709; font-size: 16px; font-weight: 600; text-decoration: none; transition: gap .5s cubic-bezier(.22,1,.36,1), background .4s cubic-bezier(.33,1,.68,1), transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s cubic-bezier(.22,1,.36,1)">Explore the conclave<svg width="10" height="14" viewBox="0 0 10 14" fill="none" aria-hidden="true"><path d="M5 0v12.5M1 8.5l4 4 4-4" stroke="currentColor" stroke-width="1.4"></path></svg></a>
+<a href="#register" class="cf-ghost" onClick="{{goRegister}}" tabIndex="{{s5tab}}" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 {{L.s5SecPad}}px; border-radius: 999px; border: {{L.s5SecBorder}}; color: #F0F0EB; font-size: 16px; font-weight: 500; text-decoration: none">Register</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<sc-if value="{{showSections}}" hint-placeholder-val="{{ true }}">
+<dc-import name="Sections" blue="{{blue}}" frames="{{xFrames}}" statement="{{xStmt}}" clock="{{xClock}}" animate="true" gutter="{{gutter}}" dock="{{dockFlag}}" low="{{lowStr}}" hint-size="100%,13300px"></dc-import>
+</sc-if>
+</div>
+
+<canvas ref="{{setAirCanvas}}" aria-hidden="true" style="position: {{fx}}; left: 0; top: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; display: {{airDisplay}}"></canvas>
+
+
+
+
+
+
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" class="cf-rise" aria-modal="true" aria-label="Sections" onKeyDown="{{menuKey}}" style="animation-duration: .5s; position: {{fx}}; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: calc(16px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 0px)); background: linear-gradient(180deg, #060709 0%, #101113 100%); overflow-y: auto">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<span style="font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em">CyberFest <span style="color: {{blue}}">2027</span></span>
+<button type="button" class="cf-ghost" ref="{{setMenuClose}}" onClick="{{toggleMenu}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(240,240,235,0.32); background: transparent; color: #F0F0EB; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 500; cursor: pointer">Close</button>
+</div>
+<sc-if value="{{huntMenu}}"><button type="button" class="cf-rise" data-cfh-counter="1" onClick="{{huntOpen}}" aria-label="{{huntAria}}" style="animation-delay: .02s; display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 0 0 -8px; padding: 6px 0; border: 0; border-bottom: 1px solid rgba(240,240,235,0.12); background: none; color: {{huntColor}}; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; text-align: left; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex: none"><path d="M3.5 14.5V1.5M3.5 2.5h9l-2.4 3 2.4 3h-9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>{{huntLabel}}<span aria-hidden="true" style="margin-left: auto; color: #999895">→</span></button></sc-if>
+<nav aria-label="Sections" style="display: grid; grid-template-columns: {{menuCols}}; column-gap: 20px">
+<sc-for list="{{navItems}}" as="n" hint-placeholder-count="8">
+<a href="{{n.href}}" class="cf-rise" onClick="{{n.go}}" aria-current="{{n.current}}" style="animation-delay: {{n.delay}}s; display: flex; align-items: baseline; gap: 16px; min-height: 44px; padding: 6px 0; color: {{n.menuColor}}; text-decoration: none; border-bottom: 1px solid rgba(240,240,235,0.08)"><span style="display: {{menuNum}}; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #999895; min-width: 22px">{{n.num}}</span><span style="font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.menuSize}}px; line-height: 1.1; font-weight: 600; letter-spacing: -0.035em">{{n.label}}</span></a>
+</sc-for>
+</nav>
+<span data-cf-clock="1" class="cf-rise" style="display: {{xClockD}}; animation-delay: .34s; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: #999895">HYDERABAD, IN · --:--:-- IST</span>
+<button type="button" class="cf-ghost cf-rise" onClick="{{openTerm}}" style="animation-delay: .3s; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border-radius: 999px; border: 1px solid rgba(240,240,235,0.3); background: transparent; color: #F0F0EB; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 15px; cursor: pointer">&gt;_ Open the conclave terminal</button>
+<a href="#register" class="cf-solid cf-rise" onClick="{{goRegister}}" style="animation-delay: .32s; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: #F0F0EB; color: #060709; font-size: 16px; font-weight: 600; text-decoration: none">Register</a>
+</div>
+</sc-if>
+
+<div ref="{{setCur}}" aria-hidden="true" style="display: {{curDisp}}; position: {{fx}}; left: 0; top: 0; z-index: 12; pointer-events: none; transform: translate3d(-200px, -200px, 0); will-change: transform"><span ref="{{setCurIn}}" style="display: inline-block; padding: 7px 12px 6px; border-radius: 999px; background: #F0F0EB; color: #060709; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 11px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translate(14px, 16px) scale(0.6); transform-origin: 0 0; transition: opacity .25s cubic-bezier(.33,1,.68,1), transform .4s cubic-bezier(.22,1,.36,1)"></span></div>
+
+<sc-if value="{{showSections}}"><dc-import name="Terminal"></dc-import></sc-if>
+
+<sc-if value="{{showSections}}"><dc-import name="Hunt"></dc-import></sc-if>
+
+<sc-if value="{{showSections}}"><dc-import name="Shift" blue="{{blue}}"></dc-import></sc-if>
+
+<div ref="{{setToast}}" role="status" aria-live="polite" style="position: {{fx}}; left: 50%; bottom: {{toastBottom}}px; z-index: 16; max-width: min(560px, calc(100% - 32px)); box-sizing: border-box; padding: 12px 18px; border-radius: 14px; background: #F0F0EB; color: #060709; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.4; font-weight: 500; box-shadow: 0 18px 40px -18px rgba(0,0,0,0.8); pointer-events: none; opacity: 0; transform: translate(-50%, 16px); transition: opacity .3s cubic-bezier(.33,1,.68,1), transform .45s cubic-bezier(.22,1,.36,1)"></div>
+
+<sc-if value="{{loaderOn}}" hint-placeholder-val="{{ false }}">
+<div ref="{{setLoader}}" aria-hidden="true" style="position: {{fx}}; inset: 0; z-index: 20; background: #060709; color: #F0F0EB; clip-path: inset(0 0 0 0); transition: clip-path .95s cubic-bezier(.76,0,.24,1); display: flex; flex-direction: column; justify-content: space-between; padding: calc(20px + env(safe-area-inset-top, 0px)) max(20px, 4vw) calc(24px + env(safe-area-inset-bottom, 0px))">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; color: #999895"><span>CyberFest <span style="color: {{blue}}">2027</span></span><span>Digital Defence Club · CBIT</span></div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; color: #999895">Loading the conclave</span>
+<span style="font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(72px, 16vw, 220px); line-height: 0.8; font-weight: 600; letter-spacing: -0.05em; font-variant-numeric: tabular-nums"><span ref="{{setLoadN}}">000</span><span style="color: {{blue}}">%</span></span>
+</div>
+<span style="position: relative; display: block; height: 1px; background: #28292B"><span ref="{{setLoadBar}}" style="position: absolute; inset: 0; background: {{blue}}; transform-origin: left; transform: scaleX(0)"></span></span>
+</div>
+</div>
+</sc-if>
+
+</div>

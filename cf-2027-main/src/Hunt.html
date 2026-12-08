@@ -1,0 +1,70 @@
+<sc-if value="{{open}}">
+<div class="cfh-scrim" onClick="{{close}}"></div>
+<div class="cfh-board" role="dialog" aria-modal="true" aria-labelledby="cfh-title" ref="{{setPanel}}" onKeyDown="{{onPanelKey}}">
+<div class="cfh-head">
+<div>
+<span class="cfh-kick">PRACTICE ONLY</span>
+<h2 id="cfh-title" class="cfh-title" tabindex="-1" ref="{{setTitle}}">{{title}}</h2>
+</div>
+<button class="cfh-close" type="button" onClick="{{close}}">Close</button>
+</div>
+<div class="cfh-scroll" ref="{{setScroll}}">
+<div class="cfh-sum">
+<span class="cfh-tally {{tallyCls}}" aria-label="{{tallyAria}}">{{count}}<span aria-hidden="true">/6</span></span>
+<span class="cfh-marks" aria-hidden="true"><sc-for list="{{rows}}" as="r"><span class="cfh-mk {{r.mk}}"></span></sc-for></span>
+</div>
+<p class="cfh-lede">{{lede}}</p>
+<sc-if value="{{all}}">
+<div class="cfh-fin">
+<a class="cfh-pill is-solid" href="#badge" onClick="{{toBadge}}">Make your badge</a>
+<a class="cfh-pill" href="/registration/">Register</a>
+</div>
+</sc-if>
+<sc-if value="{{some}}">
+<form class="cfh-form" novalidate="true" autocomplete="off" onSubmit="{{onSubmit}}">
+<label class="cfh-label" for="cfh-in">Found one? Submit it here.</label>
+<div class="cfh-row">
+<input id="cfh-in" class="cfh-in {{inCls}}" type="text" name="flag" placeholder="flag{...}" aria-describedby="cfh-msg" value="{{input}}" ref="{{setInput}}" onChange="{{onInput}}" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button class="cfh-pill is-solid" type="submit">Submit</button>
+</div>
+<p id="cfh-msg" class="cfh-msg {{msgCls}}" role="status" aria-live="polite">{{msg}}</p>
+</form>
+</sc-if>
+<ol class="cfh-list">
+<sc-for list="{{rows}}" as="r">
+<li class="cfh-item {{r.cls}}" data-cfh-row="{{r.id}}">
+<span class="cfh-ring" aria-hidden="true"></span>
+<div>
+<div class="cfh-cat"><span class="cfh-num">{{r.n}}</span><h3 class="cfh-name">{{r.cat}}</h3><sc-if value="{{r.found}}"><span class="cfh-state">Captured</span></sc-if></div>
+<p class="cfh-clue">{{r.clue}}</p>
+<sc-if value="{{r.found}}"><code class="cfh-flag">{{r.flag}}</code></sc-if>
+<sc-if value="{{r.todo}}">
+<sc-for list="{{r.hints}}" as="h"><p class="cfh-hint"><span>{{h.n}}</span><span>{{h.t}}</span></p></sc-for>
+<div class="cfh-acts">
+<sc-if value="{{r.goLabel}}"><button class="cfh-act" type="button" onClick="{{r.go}}">{{r.goLabel}}<span aria-hidden="true">→</span></button></sc-if>
+<sc-if value="{{r.note}}"><span class="cfh-note">{{r.note}}</span></sc-if>
+<sc-if value="{{r.more}}"><button class="cfh-act is-quiet" type="button" onClick="{{r.hint}}" aria-label="{{r.hintAria}}">{{r.hintLabel}}</button></sc-if>
+</div>
+</sc-if>
+</div>
+</li>
+</sc-for>
+</ol>
+<div class="cfh-foot">
+<button class="cfh-act is-quiet" type="button" onClick="{{reset}}">{{resetLabel}}</button>
+<span>Saved on this device only.</span>
+</div>
+</div>
+</div>
+</sc-if>
+<div class="cfh-sr" role="status" aria-live="polite" ref="{{setLive}}"></div>
+<div class="cfh-mo {{moCls}}" aria-hidden="true" ref="{{setMo}}">
+<span class="cfh-mo-band"></span>
+<span class="cfh-mo-guide"></span>
+<div class="cfh-mo-pos">
+<div class="cfh-mo-in">
+<span class="cfh-mo-word"><span class="cfh-mo-ghost">{{moText}}</span><span class="cfh-mo-b cfh-mo-t">{{moText}}</span><span class="cfh-mo-b cfh-mo-u">{{moText}}</span><span class="cfh-mo-f">{{moText}}</span></span>
+<span class="cfh-mo-cap">{{moCap}}</span>
+</div>
+</div>
+</div>

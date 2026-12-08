@@ -1,0 +1,116 @@
+/* Continuous seamless right-to-left partner placeholder marquee */
+.cf-pm {
+  --pm-w: 184px;
+  --pm-h: 86px;
+  --pm-gap: 32px;
+  --pm-dur: 40s;
+  position: relative;
+  width: 100%;
+  padding: clamp(28px, 3.8cqi, 48px) 0;
+  border-top: 1px solid rgba(240, 240, 235, 0.14);
+  border-bottom: 1px solid rgba(240, 240, 235, 0.14);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.cf-pm-viewport {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 clamp(24px, 6vw, 96px), #000 calc(100% - clamp(24px, 6vw, 96px)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 clamp(24px, 6vw, 96px), #000 calc(100% - clamp(24px, 6vw, 96px)), transparent 100%);
+}
+
+.cf-pm-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: cf-partner-marquee var(--pm-dur) linear infinite;
+}
+
+.cf-pm-seq {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--pm-gap);
+  padding-right: var(--pm-gap);
+  box-sizing: border-box;
+}
+
+.cf-pm-slot {
+  flex: 0 0 auto;
+  width: var(--pm-w);
+  height: var(--pm-h);
+  box-sizing: border-box;
+  border: 1px solid rgba(240, 240, 235, 0.18);
+  background: rgba(240, 240, 235, 0.02);
+  border-radius: 0;
+  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cf-pm:hover .cf-pm-track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .cf-pm-slot:hover {
+    border-color: rgba(240, 240, 235, 0.34);
+    background: rgba(240, 240, 235, 0.04);
+  }
+}
+
+@keyframes cf-partner-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .cf-pm {
+    --pm-w: 156px;
+    --pm-h: 76px;
+    --pm-gap: 24px;
+    --pm-dur: 38s;
+  }
+}
+
+@media (max-width: 640px) {
+  .cf-pm {
+    --pm-w: 124px;
+    --pm-h: 64px;
+    --pm-gap: 18px;
+    --pm-dur: 34s;
+    padding: 24px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-pm-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-left: var(--padx, 20px);
+    padding-right: var(--padr, 20px);
+    box-sizing: border-box;
+  }
+  .cf-pm-track {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    animation: none;
+    transform: none;
+  }
+  .cf-pm-seq {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding-right: 0;
+  }
+  .cf-pm-seq + .cf-pm-seq {
+    display: none;
+  }
+  .cf-pm-slot {
+    transition: none;
+  }
+}

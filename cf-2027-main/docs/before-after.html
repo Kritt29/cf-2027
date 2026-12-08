@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberFest 2027 · Before and after</title>
+<style>
+  :root { --bg: #060709; --ink: #ECEFF3; --muted: #A3ACB8; --ice: #9CCFEA; --rule: rgba(236,239,243,0.14); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 48px 16px 96px; }
+  h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1; letter-spacing: -0.03em; margin: 0 0 12px; }
+  h2 { font-size: 24px; margin: 64px 0 6px; letter-spacing: -0.02em; }
+  p { color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; margin: 18px 0; }
+  .phone { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+  figure { margin: 0; border-top: 1px solid var(--rule); padding-top: 10px; }
+  figcaption { font: 12px/1.4 ui-monospace, Menlo, monospace; color: var(--muted); margin-bottom: 8px; }
+  figcaption b { color: var(--ice); font-weight: 600; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<main>
+<h1>CyberFest 2027: before and after</h1>
+<p>Rendered in Chromium with viewport emulation (desktop 1440×900, phone 390×844). Not captured on a real Android device.</p>
+
+<h2>CTF: from an empty half and a hover-only list to a capture board</h2>
+<p>The left wing's six feathers are the six expected categories. Unexplored feathers are hatched, the open category is ice blue, and explored ones stay white. Clearing all six fills the bird's body: the flag is captured. Works with touch, keyboard and pointer.</p>
+<div class="pair">
+  <figure><figcaption><b>Before</b> · desktop</figcaption><img src="shots/before-desktop-ctf-1.jpg" alt="Old CTF: giant CTF heading with an empty right half"></figure>
+  <figure><figcaption><b>After</b> · desktop, untouched board</figcaption><img src="shots/after-desktop-ctf-1.jpg" alt="New CTF: heading, statement and hatched wing"></figure>
+</div>
+<div class="pair">
+  <figure><figcaption><b>Before</b> · desktop, categories and TBA cells</figcaption><img src="shots/before-desktop-ctf-2.jpg" alt="Old CTF categories list and three To be announced cells"></figure>
+  <figure><figcaption><b>After</b> · 4 of 6 explored</figcaption><img src="shots/after-desktop-ctf-2.jpg" alt="Category list beside the board with four feathers revealed"></figure>
+</div>
+<div class="pair">
+  <figure><figcaption><b>After</b> · board cleared, body captured</figcaption><img src="shots/after-desktop-ctf-3.jpg" alt="All six feathers white with the body in ice blue"></figure>
+</div>
+<div class="pair phone">
+  <figure><figcaption><b>Before</b> · phone</figcaption><img src="shots/before-phone-ctf-1.jpg" alt="Old phone CTF with network graph"></figure>
+  <figure><figcaption><b>Before</b> · phone list</figcaption><img src="shots/before-phone-ctf-2.jpg" alt="Old phone category list, not interactive"></figure>
+  <figure><figcaption><b>After</b> · phone</figcaption><img src="shots/after-phone-ctf-1.jpg" alt="New phone CTF heading and hatched wing"></figure>
+  <figure><figcaption><b>After</b> · sticky board while choosing</figcaption><img src="shots/after-phone-ctf-2.jpg" alt="Board stays above the list while categories are chosen"></figure>
+</div>
+
+<h2>Hackathon: from floating outlines to building the right wing</h2>
+<p>A pinned sequence: loose parts under ghost slots (Ideate), feathers snapping into place (Build), the solid wing joining the body (Impact). Reduced motion shows the finished bird with all three steps readable.</p>
+<div class="pair">
+  <figure><figcaption><b>Before</b> · desktop</figcaption><img src="shots/before-desktop-hack-2.jpg" alt="Old Hackathon with morphing outlined rounded shapes"></figure>
+  <figure><figcaption><b>After</b> · Ideate</figcaption><img src="shots/after-desktop-hack-1.jpg" alt="Loose feathers laid out under ghost slots"></figure>
+</div>
+<div class="pair">
+  <figure><figcaption><b>After</b> · Build</figcaption><img src="shots/after-desktop-hack-2.jpg" alt="Feathers moving into their slots"></figure>
+  <figure><figcaption><b>After</b> · Impact</figcaption><img src="shots/after-desktop-hack-3.jpg" alt="Completed white wing joined to the body"></figure>
+</div>
+<div class="pair phone">
+  <figure><figcaption><b>Before</b> · phone</figcaption><img src="shots/before-phone-hack-1.jpg" alt="Old phone Hackathon block mosaic"></figure>
+  <figure><figcaption><b>Before</b> · phone themes</figcaption><img src="shots/before-phone-hack-2.jpg" alt="Three identical Theme to be announced cards"></figure>
+  <figure><figcaption><b>After</b> · phone Build</figcaption><img src="shots/after-phone-hack-1.jpg" alt="Phone assembly stage with steps"></figure>
+  <figure><figcaption><b>After</b> · phone brief</figcaption><img src="shots/after-phone-hack-2.jpg" alt="Single honest brief statement with a register link"></figure>
+</div>
+
+<h2>Registration closes the story</h2>
+<div class="pair">
+  <figure><figcaption><b>After</b> · desktop</figcaption><img src="shots/after-desktop-register.jpg" alt="Left-aligned registration copy beside the reunited bird"></figure>
+</div>
+</main>
+</body>
+</html>

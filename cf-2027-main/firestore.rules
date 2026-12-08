@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The HTTP function publishes only the display fields from payment config.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

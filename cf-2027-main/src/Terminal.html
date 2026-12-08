@@ -1,0 +1,28 @@
+<sc-if value="{{open}}">
+<div class="cft-scrim" onClick="{{close}}"></div>
+<div class="cft-panel" role="dialog" aria-modal="true" aria-label="Conclave terminal" ref="{{setPanel}}" onKeyDown="{{onPanelKey}}">
+<div class="cft-bar">
+<span class="cft-title">Conclave terminal</span>
+<button class="cft-close" type="button" onClick="{{close}}">Close</button>
+</div>
+<div class="cft-log" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0" ref="{{setLog}}" onClick="{{onLogClick}}">
+<sc-for list="{{lines}}" as="ln">
+<div class="cft-ln {{ln.cls}}">
+<sc-for list="{{ln.segs}}" as="s">
+<sc-if value="{{s.href}}"><a class="cft-a" href="{{s.href}}" target="{{s.target}}" rel="{{s.rel}}">{{s.t}}</a></sc-if>
+<sc-if value="{{s.plain}}"><span class="{{s.cls}}">{{s.t}}</span></sc-if>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div class="cft-chips">
+<sc-for list="{{chips}}" as="c">
+<button class="cft-chip" type="button" onClick="{{c.run}}">{{c.label}}</button>
+</sc-for>
+</div>
+<form class="cft-form" autocomplete="off" onSubmit="{{onSubmit}}">
+<span class="cft-ps" aria-hidden="true">guest@cyberfest27:~$</span>
+<input class="cft-in" type="text" aria-label="Terminal command input" value="{{input}}" ref="{{setInput}}" onChange="{{onInput}}" onKeyDown="{{onInputKey}}" autocomplete="off" autocapitalize="off" spellcheck="false">
+</form>
+</div>
+</sc-if>

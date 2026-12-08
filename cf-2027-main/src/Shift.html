@@ -1,0 +1,20 @@
+<sc-if value="{{cut}}">
+<div class="cfs cfs-cut {{phase}}" aria-hidden="true" style="--cfs-blue: {{blue}}">
+<div class="cfs-band cfs-bt"><span class="cfs-word">CTF</span></div>
+<div class="cfs-band cfs-bb"><span class="cfs-word">CTF</span></div>
+<span class="cfs-mono">Arena 01 — Capture The Flag</span>
+</div>
+</sc-if>
+<sc-if value="{{stack}}">
+<div class="cfs cfs-stack {{phase}}" aria-hidden="true" style="--cfs-blue: {{blue}}">
+<sc-for list="{{courses}}" as="c"><div class="cfs-course" style="bottom: {{c.bottom}}vh; animation-delay: {{c.delay}}s"><sc-for list="{{c.mods}}" as="m"><span class="cfs-mod {{m.cls}}" style="flex: {{m.f}} 1 0; --t: {{m.t}}"></span></sc-for></div></sc-for>
+<div class="cfs-built"><span>HACKATHON</span></div>
+<span class="cfs-base"></span>
+<span class="cfs-mono">Arena 02 — Hackathon</span>
+</div>
+</sc-if>
+<sc-if value="{{wipe}}">
+<div class="cfs cfs-wipe {{phase}}" aria-hidden="true" style="--cfs-blue: {{blue}}">
+<div class="cfs-panel"><span class="cfs-edge"></span><span class="cfs-mono">{{num}}</span><span class="cfs-name"><span>{{name}}</span></span></div>
+</div>
+</sc-if>
