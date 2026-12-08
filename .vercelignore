@@ -3,9 +3,11 @@ DEPLOY.md
 .gitattributes
 src
 tools
+.env*
 docs
 functions
 firebase.json
 firestore.rules
+render.yaml
 assets/registration-test-qr.svg
 *.log

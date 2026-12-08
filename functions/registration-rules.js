@@ -5,6 +5,7 @@ export const tracks = Object.freeze({
 export const feePerMember = 500;
 export const paymentUtrLength = 12;
 export const paymentUtrError = 'Enter the 12-digit UTR ID from your payment app.';
+export const memberPhonePattern = '[0-9]{10}';
 export const teamNameMinimum = 3;
 export const degrees = ['B.Tech', 'B.E.', 'B.Sc.', 'BCA', 'B.Com', 'BBA', 'B.A.', 'M.Tech', 'M.E.', 'M.Sc.', 'MCA', 'MBA', 'M.A.', 'Diploma', 'Ph.D.', 'Other'];
 export const years = ['1', '2', '3', '4', '5', '6+'];
@@ -39,9 +40,10 @@ export function validateRegistration(input = {}) {
     if (member.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(member.email)) invalid('email', 'Enter a valid email address.');
     else if (seen.has(member.email)) invalid('email', 'This email is already used by a team member.');
     seen.add(member.email);
-    if (!member.phone) invalid('phone', 'Enter a 10-digit phone number.');
-    else if (!/^[0-9]+$/.test(member.phone)) invalid('phone', 'Use digits only, without the country code, spaces or dashes.');
-    else if (member.phone.length !== 10) invalid('phone', `You entered ${member.phone.length} digit${member.phone.length === 1 ? '' : 's'}. Enter exactly 10.`);
+    const phone = typeof raw?.phone === 'string' ? raw.phone : '';
+    if (!phone) invalid('phone', 'Enter a 10-digit phone number.');
+    else if (!/^[0-9]+$/.test(phone)) invalid('phone', 'Use digits only, without the country code, spaces or dashes.');
+    else if (phone.length !== 10) invalid('phone', `You entered ${phone.length} digit${phone.length === 1 ? '' : 's'}. Enter exactly 10.`);
     if (!years.includes(member.year)) invalid('year', 'Select a year of study.');
     if (!degrees.includes(member.degree)) invalid('degree', 'Select a degree type.');
     if (member.degree === 'Other') {

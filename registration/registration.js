@@ -1,4 +1,4 @@
-import { degrees, feePerMember, isPaymentUtr, paymentUtrError, paymentUtrLength, tracks, validateRegistration, years } from './rules.js';
+import { degrees, feePerMember, isPaymentUtr, paymentUtrError, paymentUtrLength, memberPhonePattern, tracks, validateRegistration, years } from './rules.js';
 
 const form = document.querySelector('#registration-form');
 const content = document.querySelector('#step-content');
@@ -40,11 +40,12 @@ function message(text = '') {
   notice.hidden = !text;
 }
 
-function field(parent, { name, label, value = '', type = 'text', choices, max, change, autocomplete, inputmode, hint }) {
+function field(parent, { name, label, value = '', type = 'text', choices, max, change, autocomplete, inputmode, pattern, hint }) {
   const box = element('div', { class: 'field' });
   const attrs = { id: name, name, required: '', 'aria-describedby': `${name}-error${hint ? ` ${name}-hint` : ''}` };
   if (autocomplete) attrs.autocomplete = autocomplete;
   if (inputmode) attrs.inputmode = inputmode;
+  if (pattern) attrs.pattern = pattern;
   const control = choices ? element('select', attrs, element('option', { value: '' }, 'Select')) : element('input', { ...attrs, type });
   if (max) control.maxLength = max;
   if (choices) for (const option of choices) control.append(element('option', { value: option }, option));
@@ -119,7 +120,14 @@ function memberForms(view) {
     const add = (name, label, extra = {}) => field(fields, { ...extra, name: `member-${i}-${name}`, label, value: member[name], change: (v) => { member[name] = v; extra.change?.(v); } });
     add('name', 'Full name', { max: 120, autocomplete: i === 0 ? 'name' : 'off' });
     add('email', 'Email address', { type: 'email', max: 254, autocomplete: i === 0 ? 'email' : 'off', inputmode: 'email' });
-    add('phone', 'Phone number', { type: 'tel', max: 32, autocomplete: i === 0 ? 'tel' : 'off', inputmode: 'numeric' });    add('institution', 'College or institution', { max: 120, autocomplete: i === 0 ? 'organization' : 'off' });
+    add('phone', 'Phone number', {
+      type: 'tel',
+      autocomplete: i === 0 ? 'tel-national' : 'off',
+      inputmode: 'numeric',
+      pattern: memberPhonePattern,
+      hint: 'Enter 10 digits without the country code.',
+    });
+    add('institution', 'College or institution', { max: 120, autocomplete: i === 0 ? 'organization' : 'off' });
     add('year', 'Year of study', { choices: years });
     let other;
     const degree = add('degree', 'Degree', { choices: degrees, change: (v) => {
@@ -225,7 +233,7 @@ function startOver() {
 
 async function request(operation, body) {
   const options = body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Registration-Key': state.key }, body: JSON.stringify(body) } : {};
-  const response = await fetch(`/api/registration?operation=${operation}`, { ...options, cache: 'no-store', credentials: 'same-origin', signal: AbortSignal.timeout(12000) });
+  const response = await fetch(`/api/registration?operation=${operation}`, { ...options, cache: 'no-store', credentials: 'same-origin', signal: AbortSignal.timeout(20000) });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw Object.assign(new Error(data.error || 'Registration is temporarily unavailable. Try again.'), { fields: data.fields, status: response.status });
   return data;
@@ -269,7 +277,21 @@ form.addEventListener('submit', (event) => {
       validationErrors({ transactionReference: paymentUtrError });
       return;
     }
-    run(async () => { state.receipt = await request('payment', { transactionReference: reference }); state.transactionReference = ''; go(4); });
+    run(async () => {
+      try {
+        state.receipt = await request('payment', { transactionReference: reference });
+      } catch (error) {
+        if (error.status && error.status < 500) throw error;
+        message('Checking your submission. Please don’t pay again.');
+        const receipt = await request('status', {}).catch(() => null);
+        if (!receipt || receipt.status === 'awaiting_payment') {
+          throw new Error('We couldn’t confirm your submission. Retry with the same UTR ID. Please don’t pay again.');
+        }
+        state.receipt = receipt;
+      }
+      state.transactionReference = '';
+      go(4);
+    });
     return;
   }
   const { errors, value } = validateRegistration({ ...state, members: Array.from({ length: state.teamSize }, (_, i) => state.members[i]) });
