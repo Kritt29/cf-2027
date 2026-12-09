@@ -180,7 +180,7 @@ function go(step, focus = true) {
   state.step = step;
   const pending = state.receipt && state.receipt.status !== 'awaiting_payment';
   const labels = ['Choose a track', 'Set up your team', 'Member details', 'Review your team', pending ? 'Registration received' : 'Pay for your team'];
-  const heading = element('h2', { tabindex: '-1' }, labels[step]);
+  const heading = element('h2', { tabindex: '-1', 'aria-label': `Step ${step + 1} of ${labels.length}: ${labels[step]}` }, labels[step]);
   steps.forEach((item, i) => {
     if (i === step) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
     item.classList.toggle('done', i < step || (pending && i === step));
