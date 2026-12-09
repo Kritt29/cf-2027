@@ -227,7 +227,7 @@ async function request(operation, body) {
   const options = body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Registration-Key': state.key }, body: JSON.stringify(body) } : {};
   const response = await fetch(`/api/registration?operation=${operation}`, { ...options, cache: 'no-store', credentials: 'same-origin', signal: AbortSignal.timeout(12000) });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw Object.assign(new Error(data.error || 'Registration is temporarily unavailable. Try again.'), { fields: data.fields, status: response.status });
+  if (!response.ok) throw Object.assign(new Error(data.error || 'Registration is temporarily unavailable. Try again.'), { code: data.code, fields: data.fields, status: response.status });
   return data;
 }
 
@@ -247,7 +247,10 @@ async function run(work) {
   form.setAttribute('aria-busy', 'true');
   try { await work(); }
   catch (error) {
-    if (error.fields) {
+    if (error.code === 'payment_closed' && state.receipt) {
+      state.config = null;
+      go(4, false);
+    } else if (error.fields) {
       go(error.fields.teamName || error.fields.teamSize ? 1 : 2);
       validationErrors(error.fields);
     }

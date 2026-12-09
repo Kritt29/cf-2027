@@ -1,4 +1,5 @@
 // Generate the static files deployed from the repository root. No dependencies required.
+import { createHash } from 'node:crypto';
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 
 const read = (file) => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
@@ -27,3 +28,10 @@ write('app/boot.js', read('boot.js'));
 write('app/app.js', app);
 copyFileSync(new URL('../functions/registration-rules.js', import.meta.url), new URL('../registration/rules.js', import.meta.url));
 console.log('Built index.html, app/boot.js, app/app.js, and registration/rules.js');
+
+// A new image gets a new URL, including for browsers still caching the legacy filename.
+const paymentQr = readFileSync(new URL('../assets/registration-qr.jpg', import.meta.url));
+const fingerprint = createHash('sha256').update(paymentQr).digest('hex').slice(0, 12);
+const qrPath = 'assets/registration-qr.' + fingerprint + '.jpg';
+write(qrPath, paymentQr);
+console.log('Payment QR URL: /' + qrPath);

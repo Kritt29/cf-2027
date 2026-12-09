@@ -1,0 +1,35 @@
+name: Registration checks
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  registration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify generated site files and payment QR
+        run: |
+          node tools/build.mjs
+          changes=$(git status --porcelain -- index.html app registration/rules.js 'assets/registration-qr.*.jpg')
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            exit 1
+          fi
+      - run: npm ci --prefix functions --ignore-scripts --no-audit
+      - run: npm audit --prefix functions --omit=dev --audit-level=high
+      - name: Check payment handling in the local Firebase emulators
+        run: npx --yes --package=firebase-tools@15.37.0 -- firebase emulators:exec --project demo-cyberfest-payment-test --only functions,firestore "node tools/check-payment-closure.mjs"

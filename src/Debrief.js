@@ -73,8 +73,8 @@ class Component extends DCLogic {
     const fill = (done / of * 0.86).toFixed(3);
     const you = this.state.handle ? '@' + this.state.handle : 'You.';
     const intro = hasF
-      ? 'Everyone who will take part is still to be announced. Your line shows what you have done on this page; the rest fills in when registrations open.'
-      : 'Everyone who will take part is still to be announced. Start your own line: capture a practice flag.';
+      ? 'This device remembers the practice flags you capture.'
+      : 'Capture a practice flag to start your record on this device.';
     const fillNote = done ? done + ' of ' + of + ' practice flags captured' : 'Nothing on record yet';
     return { rows: rows, intro: intro, any: hasF, none: !hasF, bodyCls: hasF ? '' : 'cfd-none', openBoard: this.openBoard, you: you, youLen: Math.max(4, you.length), fill: fill, fillNote: fillNote, youLabel: (this.state.handle ? '@' + this.state.handle : 'You') + ': ' + fillNote + '.', note: this.state.note, rally: this.rally, toBadge: this.toBadge };
   }

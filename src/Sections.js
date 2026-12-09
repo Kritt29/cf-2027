@@ -301,7 +301,7 @@ class Component extends DCLogic {
     // footer
     g.fillStyle = '#28292B'; g.fillRect(96, 1206, W - 192, 2);
     g.fillStyle = '#999895'; g.font = '400 24px ' + MONO; g.textAlign = 'left'; g.fillText('DDC · CBIT Hyderabad', 96, 1256);
-    g.textAlign = 'right'; g.fillText('Registrations open soon', W - 96, 1256);
+    g.textAlign = 'right'; g.fillText('Practice badge', W - 96, 1256);
   }
   // TRIANGULATE: drag the venue pin (or arrow keys) to scrub a drifting reading; release springs it home and locks
   triSet(x, y) {
@@ -684,7 +684,7 @@ class Component extends DCLogic {
       ['Where will it take place?', 'At Chaitanya Bharathi Institute of Technology (CBIT), Gandipet, Hyderabad, Telangana 500075. Halls and labs for each track will be announced.'],
       ['Can my organisation partner with CyberFest?', 'Yes. Partnership opportunities for 2027 are open; write to ccc@cbit.ac.in with “CyberFest 2027 partnership” in the subject.']
     ];
-    const FL = [['Follow DDC on Instagram', 'https://www.instagram.com/ddc_cbit/'], ['Email ccc@cbit.ac.in', 'mailto:ccc@cbit.ac.in?subject=CyberFest%202027%20%E2%80%94%20registration%20question'], null, null, ['Open in Google Maps', 'https://www.google.com/maps/search/?api=1&query=Chaitanya+Bharathi+Institute+of+Technology+Hyderabad'], ['Write about a partnership', 'mailto:ccc@cbit.ac.in?subject=CyberFest%202027%20partnership']];
+    const FL = [['Follow DDC on Instagram', 'https://www.instagram.com/ddc_cbit/'], ['Open the registration form', '/registration/'], null, null, ['Open in Google Maps', 'https://www.google.com/maps/search/?api=1&query=Chaitanya+Bharathi+Institute+of+Technology+Hyderabad'], ['Write about a partnership', 'mailto:ccc@cbit.ac.in?subject=CyberFest%202027%20partnership']];
     const faqs = FQ.map((f, i) => { const o = !!(st.faq && st.faq[i]), L = FL[i]; return { link: L ? L[0] : '', href: L ? L[1] : '#', target: L && /^https/.test(L[1]) ? '_blank' : '_self', linkDisp: L ? 'inline-flex' : 'none', tab: o ? 0 : -1, q: f[0], a: f[1], bid: 'faq-q' + i, pid: 'faq-a' + i, open: o ? 'true' : 'false', vis: o ? 'visible' : 'hidden', rows: o ? '1fr' : '0fr', rot: o ? 45 : 0, d: (0.05 + i * 0.05).toFixed(2), toggle: this.faqT[i] }; });
     const footContacts = contacts.filter((c) => c.has).map((c) => ({ name: c.name, phone: c.phone, href: c.href, aria: c.aria }));
     const ct = { cols: big ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)' };
@@ -716,11 +716,10 @@ class Component extends DCLogic {
     const evRows = [
       ['Event', 'CyberFest 2027', 1], ['Format', 'National-level cybersecurity conclave', 1], ['Organiser', 'Digital Defence Club (DDC), CBIT', 1],
       ['Venue', 'Chaitanya Bharathi Institute of Technology, Hyderabad', 1], ['Competitions', 'Capture\u00a0The\u00a0Flag ·\u00a0Hackathon', 1],
-      ['Dates', '29–30 January 2027', 1], ['Duration', 'To be announced', 0], ['Registration', 'Opens soon — details to be announced', 0],
+      ['Dates', '29–30 January 2027', 1], ['Duration', 'To be announced', 0],
       ['Eligibility', 'To be announced', 0], ['Prize pool', '₹2,00,000 across both competitions', 1]
     ].filter((r) => r[2]).map((r, i, arr) => ({ k: r[0], v: r[1], status: 'confirmed', color: '#F0F0EB', dot: 'rgba(var(--blue-rgb), clamp(0, (var(--e, 1) - 0.7) * 4, 1))', border: i === arr.length - 1 ? '0' : '1px solid rgba(240,240,235,0.08)' }));
-    // the five open facts, same labels and status as before, as chips (Registration keeps its "opens soon")
-    const evTba = [['Duration', ''], ['Registration', 'opens soon'], ['Eligibility', '']]
+    const evTba = [['Duration', ''], ['Eligibility', '']]
       .map((c, i) => ({ k: c[0], note: c[1], d: (0.34 + i * 0.05).toFixed(2), ad: (i * 0.4).toFixed(1) }));
     const dd = l ? 28 : m ? 26 : s ? 22 : 21, lh = dd * 1.2;
     const stacked = xs;

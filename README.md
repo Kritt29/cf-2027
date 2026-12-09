@@ -38,7 +38,7 @@ On Windows, if PowerShell blocks the npm scripts, use `npm.cmd` and `npx.cmd` in
 
 - Select the event's Firebase project before publishing. Review the function and apply the private collection rules for `registrations` and `paymentReferences` alongside the project's existing rules. This repo's deny-all rules are for the dedicated emulator.
 - Route the site's same-origin `/api/registration` to the deployed registration HTTPS function and preserve the query string. Keep registration disabled until the route, production abuse protection, and payment reconciliation have been verified.
-- In Firestore, set `publicConfig/payment` with `enabled` (Boolean), `payeeName` (String) and `qrImageUrl` (String). Use a public Firebase Storage image URL with a new filename each time the QR changes. The form reads these settings at runtime, and the team can refresh them on the payment step.
+- In Firestore, `publicConfig/payment` holds `enabled` (Boolean), `payeeName` (String) and `qrImageUrl` (String). To rotate a site-hosted QR, replace `assets/registration-qr.jpg` with the verified image and run `node tools/build.mjs`. Publish the generated image at the printed, versioned URL first. Verify the served image and payee, then switch `qrImageUrl` to that URL. Keep prior versioned files available for rollback. If you use Firebase Storage, use a new object name for each revision. Existing browsers may still have the original unversioned URL cached for a year.
 - The server saves one reference per team payment and leaves it pending verification. Organisers must reconcile the reference and amount against the receiving payment account before confirming the team. Restrict access to those records to designated organisers.
 
 ## Make changes
