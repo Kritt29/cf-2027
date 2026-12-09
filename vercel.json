@@ -40,6 +40,15 @@
       ]
     },
     {
+      "source": "/assets/registration-qr.jpg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
       "source": "/app/(.*)",
       "headers": [
         {

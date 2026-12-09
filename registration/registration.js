@@ -180,7 +180,7 @@ function go(step, focus = true) {
   state.step = step;
   const pending = state.receipt && state.receipt.status !== 'awaiting_payment';
   const labels = ['Choose a track', 'Set up your team', 'Member details', 'Review your team', pending ? 'Registration received' : 'Pay for your team'];
-  const heading = element('h2', { tabindex: '-1' }, labels[step]);
+  const heading = element('h2', { tabindex: '-1', 'aria-label': `Step ${step + 1} of ${labels.length}: ${labels[step]}` }, labels[step]);
   steps.forEach((item, i) => {
     if (i === step) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
     item.classList.toggle('done', i < step || (pending && i === step));
@@ -227,7 +227,7 @@ async function request(operation, body) {
   const options = body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Registration-Key': state.key }, body: JSON.stringify(body) } : {};
   const response = await fetch(`/api/registration?operation=${operation}`, { ...options, cache: 'no-store', credentials: 'same-origin', signal: AbortSignal.timeout(12000) });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw Object.assign(new Error(data.error || 'Registration is temporarily unavailable. Try again.'), { fields: data.fields, status: response.status });
+  if (!response.ok) throw Object.assign(new Error(data.error || 'Registration is temporarily unavailable. Try again.'), { code: data.code, fields: data.fields, status: response.status });
   return data;
 }
 
@@ -247,7 +247,10 @@ async function run(work) {
   form.setAttribute('aria-busy', 'true');
   try { await work(); }
   catch (error) {
-    if (error.fields) {
+    if (error.code === 'payment_closed' && state.receipt) {
+      state.config = null;
+      go(4, false);
+    } else if (error.fields) {
       go(error.fields.teamName || error.fields.teamSize ? 1 : 2);
       validationErrors(error.fields);
     }

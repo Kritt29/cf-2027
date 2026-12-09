@@ -78,6 +78,11 @@ async function recordPayment(key, body) {
     const registration = existing.data();
     if (registration.transactionReference === reference) return [200, receipt(registration)];
     if (registration.status !== 'awaiting_payment') return [409, { error: 'A payment reference is already on record. Contact the organisers to correct it.' }];
+    // Keep the open/closed decision and the new claim in the same transaction.
+    const config = await tx.get(db.doc('publicConfig/payment'));
+    if (!publicPayment(config.data()).open) {
+      return [409, { code: 'payment_closed', error: 'Payments are closed. If you already paid, contact the organisers with your registration reference.' }];
+    }
     if ((await tx.get(claim)).exists) return [409, { error: 'This reference is already on record. Contact the organisers if you need help.' }];
     tx.create(claim, { registrationId: record.id });
     tx.update(record, { transactionReference: reference, status: 'pending_verification', paymentReportedAt: FieldValue.serverTimestamp() });
